@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Embric Size Finder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family:'Segoe UI',sans-serif; background:#000; color:#fff; text-align:center; padding:30px;}
+    .box { background:#111; padding:30px; border-radius:16px; max-width:360px; margin:auto; box-shadow:0 0 20px rgba(255,255,255,0.05);}
+    h1 { margin-bottom:20px; font-weight:500; }
+    input { width:90%; padding:12px; margin:10px 0; border-radius:10px; border:none; outline:none; background:#222; color:#fff; }
+    button { width:95%; padding:12px; margin-top:12px; border:none; border-radius:10px; font-size:15px; cursor:pointer;}
+    .check-btn { background:#fff; color:#000; font-weight:bold;}
+    .wa-btn { background:#25D366; color:#fff; display:none;}
+    #result { margin-top:20px; font-size:20px; font-weight:500;}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1 id="brandTitle">Embric Size Finder</h1>
+    <input type="number" id="height" placeholder="Height (inches)">
+    <input type="number" id="chest" placeholder="Chest (inches)">
+    <button class="check-btn" onclick="calculateSize()">Check Size</button>
+    <div id="result"></div>
+    <button class="wa-btn" id="waBtn" onclick="sendWhatsApp()">Check Our Collection on WhatsApp</button>
+  </div>
+
+  <script>
+    // Load admin saved data
+    let waNumber = localStorage.getItem("waNumber") || "923XXXXXXXXX";
+    let sizeChart = JSON.parse(localStorage.getItem("sizeChart")) || [
+      { max:34, name:"Petite Fit"},
+      { max:38, name:"Classic Fit"},
+      { max:42, name:"Grace Fit"},
+      { max:100, name:"Elite Fit"}
+    ];
+    let brandName = localStorage.getItem("brandName") || "Fitora Size Finder";
+    document.getElementById("brandTitle").innerText = brandName;
+
+    let finalSize = "";
+
+    function calculateSize(){
+      let chest = document.getElementById("chest").value;
+      for(let i=0;i<sizeChart.length;i++){
+        if(chest < sizeChart[i].max){
+          finalSize = sizeChart[i].name;
+          break;
+        }
+      }
+      document.getElementById("result").innerText = "Recommended: " + finalSize;
+      document.getElementById("waBtn").style.display = "block";
+    }
+
+    function sendWhatsApp(){
+      let message = "Hi, my size is " + finalSize + ". I want to order.";
+      let url = "https://wa.me/" + waNumber + "?text=" + encodeURIComponent(message);
+      window.open(url, "_blank");
+    }
+  </script>
+</body>
+</html>

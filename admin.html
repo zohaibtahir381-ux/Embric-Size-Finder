@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Panel - Embric</title>
+  <style>
+    body{font-family:Arial;background:#f4f4f4;text-align:center;padding:30px;}
+    input{padding:10px;margin:5px;border-radius:5px;border:1px solid #ccc;}
+    button{padding:10px 15px;margin:10px;border:none;border-radius:5px;background:black;color:white;cursor:pointer;}
+    table{margin:auto;border-collapse:collapse;width:80%;}
+    th,td{border:1px solid #ccc;padding:8px;}
+  </style>
+</head>
+<body>
+  <h2>Admin Panel - Embric</h2>
+
+  <h3>Brand Name</h3>
+  <input type="text" id="brandName" placeholder="Enter Brand Name">
+  <button onclick="saveBrand()">Save</button>
+
+  <h3>Update WhatsApp Number</h3>
+  <input type="text" id="waNum" placeholder="923XXXXXXXXX">
+  <button onclick="saveWA()">Save</button>
+
+  <h3>Size Chart</h3>
+  <table id="sizeTable">
+    <tr><th>Max Chest</th><th>Size Name</th><th>Action</th></tr>
+    <tr><td>34</td><td>Petite Fit</td><td><button onclick="editRow(this)">Edit</button></td></tr>
+    <tr><td>38</td><td>Classic Fit</td><td><button onclick="editRow(this)">Edit</button></td></tr>
+    <tr><td>42</td><td>Grace Fit</td><td><button onclick="editRow(this)">Edit</button></td></tr>
+    <tr><td>100</td><td>Elite Fit</td><td><button onclick="editRow(this)">Edit</button></td></tr>
+  </table>
+
+  <script>
+    // Load saved data
+    document.getElementById("brandName").value = localStorage.getItem("brandName") || "";
+    document.getElementById("waNum").value = localStorage.getItem("waNumber") || "923XXXXXXXXX";
+
+    function saveWA(){
+      let wa = document.getElementById("waNum").value;
+      localStorage.setItem("waNumber", wa);
+      alert("WhatsApp number saved!");
+    }
+
+    function saveBrand(){
+      let brand = document.getElementById("brandName").value;
+      localStorage.setItem("brandName", brand);
+      alert("Brand name saved!");
+    }
+
+    function editRow(btn){
+      let row = btn.parentNode.parentNode;
+      let newMax = prompt("Enter new Max Chest value:", row.cells[0].innerText);
+      let newName = prompt("Enter new Size Name:", row.cells[1].innerText);
+      if(newMax && newName){
+        row.cells[0].innerText = newMax;
+        row.cells[1].innerText = newName;
+        saveSizeChart();
+        alert("Row updated!");
+      }
+    }
+
+    function saveSizeChart(){
+      let table = document.getElementById("sizeTable");
+      let chart = [];
+      for(let i=1;i<table.rows.length;i++){
+        chart.push({ max: parseInt(table.rows[i].cells[0].innerText), name: table.rows[i].cells[1].innerText});
+      }
+      localStorage.setItem("sizeChart", JSON.stringify(chart));
+    }
+  </script>
+</body>
+</html>
